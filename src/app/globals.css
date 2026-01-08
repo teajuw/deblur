@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base - deep blue-purple night sky */
+  --bg-base: #0c0a1a;
+  --bg-elevated: rgba(255, 255, 255, 0.02);
+  --bg-hover: rgba(255, 255, 255, 0.05);
+
+  /* Text */
+  --text-primary: rgba(255, 255, 255, 0.9);
+  --text-secondary: rgba(255, 255, 255, 0.5);
+  --text-muted: rgba(255, 255, 255, 0.25);
+
+  /* Neon palette */
+  --neon-pink: #ff2d92;
+  --neon-cyan: #00e5ff;
+  --neon-amber: #ffb800;
+  --neon-purple: #bf5af2;
+  --neon-red: #ff3b5c;
+  --neon-teal: #00d4aa;
+  --neon-blue: #0088ff;
+
+  /* Semantic colors */
+  --today: var(--neon-amber);
+  --deadline: var(--neon-red);
+  --countdown: var(--neon-pink);
+  --milestone: var(--neon-purple);
+  --frame-start: var(--neon-teal);
+  --frame-end: var(--neon-cyan);
+
+  /* Border */
+  --border: rgba(255, 255, 255, 0.06);
+
+  /* Glow settings - aggressive for bokeh effect */
+  --glow-sm: 20px;
+  --glow-md: 50px;
+  --glow-lg: 80px;
+  --glow-xl: 120px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* Rain overlay - grain + ambient color washes */
+.rain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(191, 90, 242, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 85%, rgba(0, 229, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 30%, rgba(255, 45, 146, 0.06) 0%, transparent 40%);
+}
+
+/* Frosted glass effect for past days */
+.frosted {
+  background: rgba(80, 100, 160, 0.1) !important;
+  position: relative;
+}
+
+.frosted::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(0.5px);
+  -webkit-backdrop-filter: blur(0.5px);
+  border-radius: inherit;
+}
+
+/* ===== NEON GLOW CLASSES ===== */
+
+/* Today - warm amber beacon */
+.glow-today {
+  background: var(--neon-amber) !important;
+  box-shadow:
+    0 0 var(--glow-sm) var(--neon-amber),
+    0 0 var(--glow-md) rgba(255, 184, 0, 0.6),
+    0 0 var(--glow-lg) rgba(255, 184, 0, 0.3),
+    0 0 var(--glow-xl) rgba(255, 184, 0, 0.15) !important;
+}
+
+/* Deadline - urgent red */
+.glow-deadline {
+  background: var(--neon-red) !important;
+  box-shadow:
+    0 0 var(--glow-sm) var(--neon-red),
+    0 0 var(--glow-md) rgba(255, 59, 92, 0.6),
+    0 0 var(--glow-lg) rgba(255, 59, 92, 0.3),
+    0 0 var(--glow-xl) rgba(255, 59, 92, 0.15) !important;
+}
+
+/* Countdown - hot pink */
+.glow-countdown {
+  background: var(--neon-pink) !important;
+  box-shadow:
+    0 0 var(--glow-sm) var(--neon-pink),
+    0 0 var(--glow-md) rgba(255, 45, 146, 0.6),
+    0 0 var(--glow-lg) rgba(255, 45, 146, 0.3),
+    0 0 var(--glow-xl) rgba(255, 45, 146, 0.15) !important;
+}
+
+/* Milestone - electric purple */
+.glow-milestone {
+  background: var(--neon-purple) !important;
+  box-shadow:
+    0 0 var(--glow-sm) var(--neon-purple),
+    0 0 var(--glow-md) rgba(191, 90, 242, 0.6),
+    0 0 var(--glow-lg) rgba(191, 90, 242, 0.3),
+    0 0 var(--glow-xl) rgba(191, 90, 242, 0.15) !important;
+}
+
+/* Frame start - teal */
+.glow-frame-start {
+  background: var(--neon-teal) !important;
+  box-shadow:
+    0 0 var(--glow-sm) var(--neon-teal),
+    0 0 var(--glow-md) rgba(0, 212, 170, 0.6),
+    0 0 var(--glow-lg) rgba(0, 212, 170, 0.3),
+    0 0 var(--glow-xl) rgba(0, 212, 170, 0.15) !important;
+}
+
+/* Frame end - cyan */
+.glow-frame-end {
+  background: var(--neon-cyan) !important;
+  box-shadow:
+    0 0 var(--glow-sm) var(--neon-cyan),
+    0 0 var(--glow-md) rgba(0, 229, 255, 0.6),
+    0 0 var(--glow-lg) rgba(0, 229, 255, 0.3),
+    0 0 var(--glow-xl) rgba(0, 229, 255, 0.15) !important;
+}
+
+/* Event indicator - subtle white dot */
+.has-event::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  box-shadow:
+    0 0 8px rgba(255, 255, 255, 0.7),
+    0 0 16px rgba(255, 255, 255, 0.4);
+}
+
+/* Busy day - brighter dot */
+.busy::after {
+  width: 6px;
+  height: 6px;
+  background: white;
+  box-shadow:
+    0 0 10px rgba(255, 255, 255, 0.8),
+    0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Utility classes */
+.mono {
+  font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', monospace;
+}
+
+.transition-glow {
+  transition: box-shadow 0.3s ease, background 0.3s ease;
 }
